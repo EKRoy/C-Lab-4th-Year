@@ -53,7 +53,7 @@ int main()
         ans = ans + temp * y[n - 1][j];
     }
 
-    cout << "\nThe value of y is: " << ans << endl;
+    cout << "The value of y is: " << ans << endl;
 
     return 0;
 }
