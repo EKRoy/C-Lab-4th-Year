@@ -29,7 +29,7 @@ int main()
     cout<<"x"<<"\t\t"<<"y"<<"\t\t";
     for (int i = 1; i < n; i++)
         cout << "d" << i << "y\t\t";
-    cout << "\n";
+    cout << endl;
 
     for (int i = 0; i < n; i++)
     {
