@@ -6,23 +6,15 @@
 using namespace std;
 int main()
 {
-    cout.precision(6);
-    cout.setf(ios::fixed);
+    cout << fixed << setprecision(6);
     int n;
-    cout << "\nEnter the value of n:\n";
+    cout << "Enter the value of n:"<<endl;
     cin >> n;
     double x[n], y[n][n];
-
-    cout << "\nEnter the values of x:\n";
+    cout << "Enter the values of x , y:"<<endl;
     for (int i = 0; i < n; i++)
     {
-        cin >> x[i];
-    }
-
-    cout << "\nEnter the values of y:\n";
-    for (int i = 0; i < n; i++)
-    {
-        cin >> y[i][0];
+        cin >> x[i] >> y[i][0];
     }
 
     for (int j = 1; j < n; j++)
@@ -33,32 +25,22 @@ int main()
         }
     }
 
-    cout << "\nThe backward difference table is as follows:\n\n";
-    cout << left << setw(12) << "x" << setw(15) << "y";
-
-    for (int i = 1; i < n; i++)
-    {
-        cout << left << setw(15) << "d" + to_string(i) + "y";
-    }
-
-    cout << "\n"
-         << string(15 * (n + 1), '-') << endl;
+    cout << "The backward difference table is as follows:"<<endl;
 
     for (int i = 0; i < n; i++)
     {
-        cout << left << setw(12) << x[i];
+        cout << x[i] << '\t';
         for (int j = 0; j <= i; j++)
         {
-            cout << left << setw(15) << y[i][j];
+            cout << y[i][j] << '\t';
         }
         cout << endl;
     }
-
     double xn, h, p, sum = y[n - 1][0], temp = 1;
-
-    h = x[1] - x[0];
-    cout << "\nEnter the value of x at which y is to be calculated:\n";
+    cout << "Enter the value of x :"<<endl;
     cin >> xn;
+    
+    h = x[1] - x[0];
     p = (xn - x[n - 1]) / h;
 
     for (int j = 1; j < n; j++)
@@ -67,7 +49,7 @@ int main()
         sum = sum + temp * y[n - 1][j];
     }
 
-    cout << "\nThe value of y at x = " << xn << " is: " << sum << endl;
+    cout << "The value of y is: " << sum << endl;
 
     return 0;
 }
