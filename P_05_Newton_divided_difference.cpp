@@ -5,23 +5,15 @@
 using namespace std;
 int main()
 {
-    cout.precision(5);
-    cout.setf(ios::fixed);
-
+    cout << fixed << setprecision(6);
     int n;
-
-    cout << "\nEnter the number of data points: ";
+    cout << "Enter the value of n:" << endl;
     cin >> n;
-
     double x[n], y[n][n];
 
-    cout << "\nEnter the values of x:\n";
+    cout << "Enter the values of x,y:" << endl;
     for (int i = 0; i < n; i++)
-        cin >> x[i];
-
-    cout << "\nEnter the values of y:\n";
-    for (int i = 0; i < n; i++)
-        cin >> y[i][0];
+        cin >> x[i] >> y[i][0];
 
     for (int j = 1; j < n; j++)
     {
@@ -31,33 +23,30 @@ int main()
         }
     }
 
-    cout << "\nThe divided difference table is as follows:\n";
-    cout << left << setw(12) << "x" << setw(15) << "y";
+    cout << "The divided difference table is :" << endl;
+    cout << "x" << "\t\t" << "y" << "\t\t";
     for (int i = 1; i < n; i++)
-        cout << setw(15) << "d" + to_string(i) + "y";
-
-    cout << "\n"
-         << string(15 * (n + 1), '-') << endl;
-
+    {
+        cout << "d" << i << "y" << "\t\t";
+    }
     for (int i = 0; i < n; i++)
     {
-        cout << left << setw(12) << x[i];
+        cout << x[i] << "\t";
         for (int j = 0; j < n - i; j++)
         {
-            cout << left << setw(15) << y[i][j];
+            cout << y[i][j] << "\t";
         }
         cout << endl;
     }
 
     double xn, sum = y[0][0], temp = 1;
-
-    cout << "\nEnter the value of x at which y is to be calculated:\n";
+    cout << "Enter the value of x at which y is to be calculated:" << endl;
     cin >> xn;
 
     if (xn >= x[0] && xn <= x[n - 1])
-        cout << "\nThis is an INTERPOLATION point.\n";
+        cout << "This is an INTERPOLATION point." << endl;
     else
-        cout << "\nThis is an EXTRAPOLATION point.\n";
+        cout << "This is an EXTRAPOLATION point." << endl;
 
     for (int j = 1; j < n; j++)
     {
@@ -65,10 +54,10 @@ int main()
         sum = sum + temp * y[0][j];
     }
 
-    cout << "\nThe value of y at x = " << xn << " is: " << sum << endl;
+    cout << "The value of y :" << sum << endl;
 
     double exact;
-    cout << "\nEnter the exact value:\n";
+    cout << "Enter the exact value:" << endl;
     cin >> exact;
 
     double pcerr = fabs((exact - sum) / exact) * 100;
