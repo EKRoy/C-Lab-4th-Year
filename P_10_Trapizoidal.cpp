@@ -1,7 +1,5 @@
-
-//  Program Title:
-//  Numerical Integration using Trapezoidal Rule
-
+// Program Title:
+// Numerical Integration using Trapezoidal Rule for ∫(1.5 to 3) x^2 dx
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -13,29 +11,27 @@ int main()
 {
     int n;
     double a, b;
-    cout << "\nEnter the lower and upper limits of the integral:\n";
+    cout << "Enter the lower and upper limits of the integral:" << endl;
     cin >> a >> b;
-    cout << "\nEnter the number of divisions:\n";
+    cout << "Enter the value of n :" << endl;
     cin >> n;
     double h = (b - a) / n;
-    double x[n + 1], y[n + 1];
+    double y[n + 1];
     for (int i = 0; i < n + 1; i++)
     {
-        x[i] = a + i * h;
-        y[i] = f(x[i]);
+        double xi = a + i * h;
+        y[i] = f(xi);
     }
     double sum = y[0] + y[n];
     for (int i = 1; i < n; i++)
     {
         sum = sum + 2 * y[i];
     }
-    double result = (h / 2.0) * sum;
-    cout << "\nThe value of the integral is: " << result << endl;
-    double exact;
-    cout << "\nEnter the exact value:\n";
-    cin >> exact;
-    double pcerr = fabs((exact - result) / exact) * 100;
-    cout << "\nPercentage error: " << pcerr << " %\n";
+    double ans = (h / 2.0) * sum;
+    cout << "The integral is: " << ans << endl;
+    double exact = (pow(b, 3) - pow(a, 3)) / 3.0;
+    double pcerr = fabs((exact - ans) / exact) * 100;
+    cout << "Percentage error: " << pcerr << " %" << endl;
 
     return 0;
 }
