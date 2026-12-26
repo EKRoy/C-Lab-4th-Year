@@ -1,6 +1,6 @@
 /* Program Title:
-Numerical Integration using Simpson's 3/8 Rule */
-
+Numerical Integration using Simpson's 3/8 Rule for ∫(0 to 1) dx/(1+x^2)
+*/
 #include <bits/stdc++.h>
 using namespace std;
 double f(double x)
@@ -11,21 +11,21 @@ int main()
 {
     int n;
     double a, b;
-    cout << "\nEnter the lower and upper limit of the integral:\n";
+    cout << "Enter the lower and upper limit :" << endl;
     cin >> a >> b;
-    cout << "\nEnter the number of divisions:\n";
+    cout << "Enter the value of n:" << endl;
     cin >> n;
     if (n % 3 != 0)
     {
-        cout << "\nThe number of divisions must be a multiple of 3 for this method.\n";
+        cout << "The number of divisions must be a multiple of 3 for this method." << endl;
         return 0;
     }
     double h = (b - a) / n;
-    double x[n + 1], y[n + 1];
+    double y[n + 1];
     for (int i = 0; i <= n; i++)
     {
-        x[i] = a + i * h;
-        y[i] = f(x[i]);
+        double xi = a + i * h;
+        y[i] = f(xi);
     }
     double sum = y[0] + y[n];
     for (int i = 1; i < n; i++)
@@ -35,14 +35,11 @@ int main()
         else
             sum += 3 * y[i];
     }
-    double result = (3 * h * sum) / 8;
-    cout << "\nThe value of the integral is: " << result << endl;
-    char cc;
-    double exact;
-    cout << "\nEnter the exact value:\n";
-    cin >> exact;
-    double pcerr = fabs((exact - result) / exact) * 100;
-    cout << "\nPercentage error is " << pcerr << " %\n";
+    double ans = (3 * h * sum) / 8;
+    cout << "The integral is: " << ans << endl;
+    double exact = atan(b) - atan(a);
+    double pcerr = fabs((exact - ans) / exact) * 100;
+    cout << "Percentage error is " << pcerr << " %" << endl;
 
     return 0;
 }
