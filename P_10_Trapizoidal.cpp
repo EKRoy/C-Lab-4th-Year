@@ -9,10 +9,10 @@ double f(double x)
 }
 int main()
 {
-    int n;
     double a, b;
     cout << "Enter the lower and upper limits of the integral:" << endl;
     cin >> a >> b;
+    int n;
     cout << "Enter the value of n :" << endl;
     cin >> n;
     double h = (b - a) / n;
@@ -30,6 +30,9 @@ int main()
     double ans = (h / 2.0) * sum;
     cout << "The integral is: " << ans << endl;
     double exact = (pow(b, 3) - pow(a, 3)) / 3.0;
+    // double exact;
+    // cout<<"Enter the exact value:"<<endl;
+    // cin>>exact;
     double pcerr = fabs((exact - ans) / exact) * 100;
     cout << "Percentage error: " << pcerr << " %" << endl;
 
