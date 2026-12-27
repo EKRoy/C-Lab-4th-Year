@@ -3,10 +3,6 @@ Numerical Integration using Simpson's 3/8 Rule for ∫(0 to 1) dx/(1+x^2)
 */
 #include <bits/stdc++.h>
 using namespace std;
-double f(double x)
-{
-    return 1 / (1 + x * x);
-}
 int main()
 {
     int n;
@@ -25,7 +21,7 @@ int main()
     for (int i = 0; i <= n; i++)
     {
         double xi = a + i * h;
-        y[i] = f(xi);
+        y[i]=1.0/(1+xi*xi);
     }
     double sum = y[0] + y[n];
     for (int i = 1; i < n; i++)
@@ -35,7 +31,7 @@ int main()
         else
             sum += 3 * y[i];
     }
-    double ans = (3 * h * sum) / 8;
+    double ans = (3 * h * sum) / 8.0;
     cout << "The integral is: " << ans << endl;
     double exact = atan(b) - atan(a);
     double pcerr = fabs((exact - ans) / exact) * 100;
