@@ -7,34 +7,29 @@ int main()
 {
     cout << fixed << setprecision(5);
     int N;
-    cout << "\nEnter the number of data points: ";
+    cout << "Enter the number of data points: " << endl;
     cin >> N;
-    vector<double> x(N), y(N);
-    cout << "\nEnter the x values:\n";
+    double x[N], y[N];
+    cout << "Enter the x and y values:" << endl;
     for (int i = 0; i < N; i++)
     {
-        cin >> x[i];
-    }
-    cout << "\nEnter the y values:\n";
-    for (int i = 0; i < N; i++)
-    {
-        cin >> y[i];
+        cin >> x[i] >> y[i];
     }
     int degree;
-    cout << "\nEnter the degree of polynomial to fit: ";
+    cout << "Enter the degree: " << endl;
     cin >> degree;
     int n = degree + 1;
-    vector<double> a(n), X(2 * degree + 1, 0.0);
-    vector<vector<double>> B(n, vector<double>(n + 1, 0.0));
+    double a[n], X[2 * n - 1] = {0};
+    double B[n][n + 1];
 
-    // Calculate sum of powers of x: \sum x^i
     for (int i = 0; i < 2 * n - 1; i++)
     {
         for (int j = 0; j < N; j++)
         {
-            X[i] += (i == 0) ? 1.0 : pow(x[j], i);
+            X[i] += pow(x[j], i);
         }
     }
+
     // Construct Augmented Matrix B
     for (int i = 0; i < n; i++)
     {
@@ -43,20 +38,20 @@ int main()
             B[i][j] = X[i + j];
         }
     }
-    // Calculate \sum (x^i * y) and assign to last column
+    // assign to last column
     for (int i = 0; i < n; i++)
     {
-        double sum = 0.0;
+        double sum=0;
         for (int k = 0; k < N; k++)
         {
-            sum += ((i == 0) ? 1.0 : pow(x[k], i)) * y[k];
+           sum += pow(x[k], i) * y[k];
         }
-        B[i][n] = sum;
+        B[i][n]=sum;
     }
+
     // Gaussian Elimination with dynamic Partial Pivoting
     for (int i = 0; i < n; i++)
     {
-        // Find pivot element
         int maxRow = i;
         for (int k = i + 1; k < n; k++)
         {
@@ -65,17 +60,18 @@ int main()
                 maxRow = k;
             }
         }
-        // Swap maximum row with current row
+        if (fabs(B[maxRow][i]) < 1e-12)
+        {
+            cout << "\nThe system is inconsistent\n";
+            return 0;
+        }
         for (int j = 0; j <= n; j++)
         {
             swap(B[i][j], B[maxRow][j]);
         }
 
-        // Forward elimination
         for (int k = i + 1; k < n; k++)
         {
-            if (fabs(B[i][i]) < 1e-12)
-                continue; // Avoid division by near-zero
             double t = B[k][i] / B[i][i];
             for (int j = i; j <= n; j++)
             {
@@ -94,20 +90,9 @@ int main()
         a[i] /= B[i][i];
     }
 
-    // Output Coefficients
-    cout << "\nCoefficients:\n";
     for (int i = 0; i < n; i++)
     {
         cout << "a" << i << " = " << a[i] << endl;
     }
-
-    // Print polynomial expression matching image format: y = a + bx + cx^2 + ...
-    cout << "\nFitted polynomial y = ";
-    for (int i = 0; i < n; i++)
-    {
-        cout << "(" << a[i] << ")" << (i > 0 ? "x^" + to_string(i) : "") << (i < n - 1 ? " + " : "");
-    }
-    cout << "\n";
-
     return 0;
 }
